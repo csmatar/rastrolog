@@ -9,8 +9,15 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from rastrolog.report import Report
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-CONFORMANCE = REPO_ROOT / "conformance"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+# The source archive carries test inputs next to tests/ rather than above python/.
+FIXTURE_ROOT = PROJECT_ROOT if (PROJECT_ROOT / "conformance").is_dir() else PROJECT_ROOT.parent
+CONFORMANCE = FIXTURE_ROOT / "conformance"
+SIGNALS = (
+    PROJECT_ROOT / "src" / "rastrolog" / "signals.json"
+    if FIXTURE_ROOT == PROJECT_ROOT
+    else FIXTURE_ROOT / "signals.json"
+)
 LOGS = CONFORMANCE / "logs"
 
 
