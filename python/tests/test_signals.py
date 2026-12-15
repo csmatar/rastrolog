@@ -3,12 +3,12 @@ from pathlib import Path
 
 import jsonschema
 import pytest
-from helpers import REPO_ROOT, load_json
+from helpers import FIXTURE_ROOT, SIGNALS, load_json
 
 from rastrolog import signals as signals_module
 from rastrolog.signals import load_signals, parse_signals
 
-RAW = load_json(REPO_ROOT / "signals.json")
+RAW = load_json(SIGNALS)
 
 
 def normalize_host(host: str) -> str:
@@ -19,7 +19,7 @@ def normalize_host(host: str) -> str:
 
 
 def test_signals_json_matches_schema() -> None:
-    schema = load_json(REPO_ROOT / "signals.schema.json")
+    schema = load_json(FIXTURE_ROOT / "signals.schema.json")
     jsonschema.Draft202012Validator.check_schema(schema)
     jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker()).validate(RAW)
 

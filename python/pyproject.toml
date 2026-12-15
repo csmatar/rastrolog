@@ -61,6 +61,8 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.sdist.force-include]
 "../signals.json" = "src/rastrolog/signals.json"
+"../signals.schema.json" = "signals.schema.json"
+"../conformance" = "conformance"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rastrolog"]
